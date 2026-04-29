@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clínica Eleve — Estética, Pilates & Fisioterapia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --bg: #F9F8F4;
+      --fg: #2D3A31;
+      --sage: #8C9A84;
+      --clay: #DCCFC2;
+      --clay-light: #F2F0EB;
+      --terracotta: #C27B66;
+      --border: #E6E2DA;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Paper grain texture */
+    .grain-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      opacity: 0.018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* ── Typography ── */
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.15; font-weight: 600; }
+
+    .overline {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .container-sm { max-width: 800px; margin: 0 auto; padding: 0 32px; }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(44px);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-56px);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(56px);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.88);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.delay-1, .reveal-left.delay-1, .reveal-right.delay-1, .reveal-scale.delay-1 { transition-delay: 0.1s; }
+    .reveal.delay-2, .reveal-left.delay-2, .reveal-right.delay-2, .reveal-scale.delay-2 { transition-delay: 0.2s; }
+    .reveal.delay-3, .reveal-left.delay-3, .reveal-right.delay-3, .reveal-scale.delay-3 { transition-delay: 0.32s; }
+    .reveal.delay-4, .reveal-left.delay-4, .reveal-right.delay-4, .reveal-scale.delay-4 { transition-delay: 0.46s; }
+    .reveal.visible, .reveal-left.visible, .reveal-right.visible, .reveal-scale.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Extra keyframe animations ── */
+    @keyframes logoPulse {
+      0%,100% { transform: scale(1) translateY(0); filter: drop-shadow(0 12px 40px rgba(45,58,49,0.15)); }
+      50% { transform: scale(1.04) translateY(-6px); filter: drop-shadow(0 20px 50px rgba(45,58,49,0.22)); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bounceIn {
+      0% { opacity:0; transform: scale(0.4) translateY(40px); }
+      60% { transform: scale(1.1) translateY(-8px); }
+      80% { transform: scale(0.96) translateY(4px); }
+      100% { opacity:1; transform: scale(1) translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity:0; transform: translateX(80px); }
+      to   { opacity:1; transform: translateX(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* hero text letter animation */
+    .hero-title .word { display:inline-block; overflow:hidden; }
+    .hero-title .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(100%);
+      animation: charIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    @keyframes charIn {
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    /* Parallax image */
+    .parallax-img { will-change: transform; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(249,248,244,0.94);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    }
+    .nav-logo img { height: 52px; object-fit: contain; }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--fg);
+      text-decoration: none; opacity: 0.7;
+      transition: opacity 0.3s, color 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--terracotta); }
+    .btn-nav {
+      background: var(--fg); color: var(--white);
+      border: none; border-radius: 100px;
+      padding: 0 24px; height: 42px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .btn-nav:hover { background: var(--terracotta); transform: translateY(-1px); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; flex-direction: column; gap: 5px; }
+    .nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--fg); transition: all 0.3s ease; }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 190;
+      background: rgba(249,248,244,0.97);
+      backdrop-filter: blur(16px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 32px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 500;
+      color: var(--fg); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--terracotta); }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      background: var(--fg); color: var(--white);
+      border: none; border-radius: 100px;
+      padding: 0 36px; height: 52px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: var(--terracotta);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(194,123,102,0.25);
+    }
+    .btn-secondary {
+      background: transparent; color: var(--fg);
+      border: 1.5px solid var(--sage); border-radius: 100px;
+      padding: 0 36px; height: 52px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background: var(--clay-light);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    /* ── Arch image ── */
+    .arch-img {
+      width: 100%; object-fit: cover;
+      border-radius: 200px 200px 32px 32px;
+      filter: saturate(0.85) brightness(0.97);
+      transition: transform 0.8s ease-out, filter 0.8s ease-out;
+      display: block;
+    }
+    .arch-img:hover { transform: scale(1.03); filter: saturate(1) brightness(1); }
+    .arch-placeholder {
+      width: 100%;
+      border-radius: 200px 200px 32px 32px;
+      background: linear-gradient(170deg, var(--clay) 0%, var(--clay-light) 60%, #E8E4DE 100%);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .arch-placeholder::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 40% 30%, rgba(140,154,132,0.18) 0%, transparent 70%);
+    }
+    .arch-placeholder svg { opacity: 0.22; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 0 80px;
+      position: relative; overflow: hidden;
+    }
+    /* organic blobs */
+    #hero::before {
+      content: "";
+      position: absolute; top: -120px; right: -80px;
+      width: 520px; height: 520px; border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+      background: radial-gradient(ellipse, rgba(220,207,194,0.45) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+      animation: blobFloat 8s ease-in-out infinite;
+    }
+    #hero::after {
+      content: "";
+      position: absolute; bottom: -60px; left: -100px;
+      width: 400px; height: 400px; border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
+      background: radial-gradient(ellipse, rgba(140,154,132,0.18) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+      animation: blobFloat 11s ease-in-out infinite reverse;
+    }
+    @keyframes blobFloat {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(12px, -18px) scale(1.03); }
+      66% { transform: translate(-8px, 10px) scale(0.97); }
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      gap: 80px; align-items: center;
+      max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 16px 6px 8px;
+      margin-bottom: 28px;
+    }
+    .hero-tag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.6; transform:scale(1.3); } }
+    .hero-tag span { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); opacity: 0.7; }
+
+    .hero-title {
+      font-size: clamp(44px, 5.5vw, 78px);
+      line-height: 1.08; margin-bottom: 28px; font-weight: 600;
+    }
+    .hero-title em { font-style: italic; color: var(--terracotta); }
+    .hero-subtitle { font-size: 18px; color: var(--fg); opacity: 0.65; max-width: 460px; line-height: 1.75; margin-bottom: 44px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-img-col { position: relative; }
+    .hero-arch-wrap {
+      aspect-ratio: 3/4;
+      position: relative;
+    }
+    .hero-floating-card {
+      position: absolute; bottom: 32px; left: -48px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px 24px;
+      box-shadow: 0 20px 40px rgba(45,58,49,0.1);
+      min-width: 180px;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero-floating-card .num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--fg); line-height: 1; }
+    .hero-floating-card .txt { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); margin-top: 4px; }
+
+    .hero-floating-card2 {
+      position: absolute; top: 40px; right: -32px;
+      background: var(--terracotta); border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 12px 28px rgba(194,123,102,0.3);
+      animation: floatCard 5s ease-in-out infinite 1s;
+    }
+    .hero-floating-card2 .label-sm { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 4px; }
+    .hero-floating-card2 .val { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: white; }
+
+    /* ── STATS ── */
+    .stats-section {
+      padding: 56px 0;
+      background: var(--white);
+      border-y: 1px solid var(--border);
+    }
+    .stats-inner {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      divide-x: 1px solid var(--border);
+      max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    }
+    .stat-item {
+      text-align: center; padding: 20px;
+      border-right: 1px solid var(--border);
+      transition: all 0.4s ease;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover .stat-num { color: var(--terracotta); transform: scale(1.08); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px; font-weight: 700; color: var(--fg);
+      line-height: 1; display: block;
+      transition: all 0.4s ease;
+    }
+    .stat-label {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--sage); margin-top: 8px; display: block;
+    }
+
+    /* ── ABOUT ── */
+    #sobre { padding: 120px 0; background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 80px; align-items: center;
+      max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    }
+    .about-arch-wrap { aspect-ratio: 3/4; }
+    .about-text .overline { margin-bottom: 16px; }
+    .about-text h2 { font-size: clamp(36px, 3.5vw, 54px); margin-bottom: 28px; }
+    .about-text h2 em { font-style: italic; color: var(--terracotta); }
+    .about-lead { font-size: 18px; color: var(--fg); opacity: 0.8; line-height: 1.8; margin-bottom: 20px; }
+    .about-body { font-size: 16px; color: var(--fg); opacity: 0.65; line-height: 1.8; margin-bottom: 40px; }
+
+    .values-list { display: flex; flex-direction: column; gap: 20px; }
+    .value-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px; background: var(--white);
+      border: 1px solid var(--border); border-radius: 24px;
+      transition: all 0.4s ease;
+    }
+    .value-item:hover {
+      border-color: var(--sage);
+      transform: translateX(6px);
+      box-shadow: 0 8px 24px rgba(45,58,49,0.08);
+    }
+    .value-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--clay-light); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .value-icon svg { width: 18px; height: 18px; stroke: var(--sage); stroke-width: 1.5; fill: none; }
+    .value-text h4 { font-size: 17px; font-weight: 600; margin-bottom: 2px; }
+    .value-text p { font-size: 14px; color: var(--fg); opacity: 0.6; line-height: 1.6; }
+
+    /* ── vine divider ── */
+    .vine-divider {
+      display: block; margin: 0 auto;
+      overflow: visible;
+    }
+
+    /* ── SERVICES ── */
+    #servicos {
+      padding: 120px 0;
+      background: var(--clay-light);
+      position: relative; overflow: hidden;
+    }
+    #servicos::before {
+      content: "";
+      position: absolute; top: -80px; left: -80px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(220,207,194,0.6) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .section-head { text-align: center; margin-bottom: 72px; }
+    .section-head h2 { font-size: clamp(32px,3.5vw,52px); margin: 12px 0 16px; }
+    .section-head p { font-size: 17px; opacity: 0.65; max-width: 480px; margin: 0 auto; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 24px; max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 32px; padding: 48px 36px;
+      transition: all 0.45s ease;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ""; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--clay), var(--sage));
+      border-radius: 32px 32px 0 0;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(45,58,49,0.1); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card.featured { background: var(--fg); border-color: var(--fg); }
+    .service-card.featured::before { background: linear-gradient(90deg, var(--terracotta), var(--clay)); }
+    .service-card.featured h3 { color: var(--white); }
+    .service-card.featured p { color: rgba(255,255,255,0.7); }
+    .service-card.featured .svc-list li { color: rgba(255,255,255,0.7); }
+    .service-card.featured .svc-list li::before { color: var(--clay); }
+
+    .svc-num {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 56px; font-weight: 400; color: var(--clay);
+      line-height: 1; margin-bottom: 20px;
+      display: block; transition: color 0.3s;
+    }
+    .service-card.featured .svc-num { color: rgba(220,207,194,0.5); }
+    .service-card h3 { font-size: 24px; margin-bottom: 14px; }
+    .service-card p { font-size: 15px; opacity: 0.7; line-height: 1.7; }
+    .svc-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .svc-list li {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--fg); opacity: 0.6;
+      padding-left: 16px; position: relative;
+    }
+    .svc-list li::before { content: "—"; position: absolute; left: 0; color: var(--sage); opacity: 1; }
+
+    /* ── MANIFESTO ── */
+    #manifesto {
+      padding: 120px 0; background: var(--bg);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #manifesto::before {
+      content: "ELEVE";
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-family: 'Playfair Display', serif; font-size: 220px; font-weight: 700;
+      color: var(--clay); opacity: 0.07; white-space: nowrap; pointer-events: none;
+      letter-spacing: -0.04em;
+    }
+    .manifesto-inner { max-width: 740px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+    .manifesto-inner blockquote {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(26px, 3vw, 44px); font-weight: 400;
+      line-height: 1.4; color: var(--fg); margin: 32px 0;
+    }
+    .manifesto-inner blockquote em { color: var(--terracotta); }
+    .manifesto-inner p { font-size: 17px; opacity: 0.65; line-height: 1.8; }
+    .quote-mark { font-family: 'Playfair Display', serif; font-size: 80px; color: var(--clay); line-height: 0.5; display: block; margin-bottom: 16px; }
+
+    /* leaf divider */
+    .leaf-divider { display: flex; align-items: center; gap: 16px; justify-content: center; margin: 40px 0; }
+    .leaf-divider-line { width: 80px; height: 1px; background: var(--border); }
+    .leaf-divider-icon { width: 24px; height: 24px; opacity: 0.4; }
+
+    /* ── TEAM ── */
+    #equipe {
+      padding: 120px 0;
+      background: var(--white);
+      border-y: 1px solid var(--border);
+    }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 32px; max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    }
+    .team-card {
+      text-align: center;
+      transition: transform 0.45s ease;
+    }
+    .team-card:nth-child(2) { transform: translateY(40px); }
+    .team-card:hover { transform: translateY(-4px) !important; }
+    .team-arch {
+      aspect-ratio: 3/4;
+      margin-bottom: 28px;
+    }
+    .team-name { font-size: 22px; margin-bottom: 6px; }
+    .team-role { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); }
+    .team-bio { font-size: 15px; opacity: 0.65; line-height: 1.7; margin-top: 14px; }
+
+    /* ── TESTIMONIALS ── */
+    #depoimentos { padding: 120px 0; background: var(--bg); }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 24px; max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    }
+    .testimonial-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 32px; padding: 40px 32px;
+      transition: all 0.4s ease; position: relative;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(45,58,49,0.08);
+      border-color: var(--clay);
+    }
+    .stars { display: flex; gap: 4px; margin-bottom: 20px; }
+    .stars span { color: var(--terracotta); font-size: 14px; }
+    .testimonial-text { font-style: italic; font-size: 16px; opacity: 0.75; line-height: 1.8; margin-bottom: 24px; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--clay-light); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 16px; color: var(--sage);
+    }
+    .author-name { font-size: 15px; font-weight: 600; }
+    .author-detail { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+
+    /* ── CTA ── */
+    #agendar {
+      padding: 100px 0;
+      background: var(--fg);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #agendar::before {
+      content: "";
+      position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(194,123,102,0.2), transparent 70%);
+      pointer-events: none;
+    }
+    #agendar::after {
+      content: "";
+      position: absolute; bottom: -80px; left: -80px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(140,154,132,0.15), transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 0 32px; }
+    .cta-inner .overline { color: var(--clay); margin-bottom: 16px; }
+    .cta-inner h2 { font-size: clamp(32px,4vw,56px); color: var(--white); margin-bottom: 20px; }
+    .cta-inner h2 em { font-style: italic; color: var(--clay); }
+    .cta-inner p { color: rgba(255,255,255,0.65); font-size: 17px; margin-bottom: 44px; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: var(--white); color: var(--fg);
+      border: none; border-radius: 100px;
+      padding: 0 36px; height: 52px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.3s ease;
+    }
+    .btn-white:hover { background: var(--clay); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.15); }
+    .btn-outline-white {
+      background: transparent; color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4); border-radius: 100px;
+      padding: 0 36px; height: 52px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center;
+      transition: all 0.3s ease;
+    }
+    .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+    /* ── CONTACT ── */
+    #contato { padding: 120px 0; background: var(--bg); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    }
+    .contact-text .overline { margin-bottom: 16px; }
+    .contact-text h2 { font-size: clamp(30px,3vw,46px); margin-bottom: 36px; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px; background: var(--white);
+      border: 1px solid var(--border); border-radius: 20px;
+      margin-bottom: 16px; transition: all 0.3s ease;
+    }
+    .contact-item:hover { border-color: var(--sage); transform: translateX(4px); }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--clay-light); display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-icon svg { width: 18px; height: 18px; stroke: var(--terracotta); stroke-width: 1.5; fill: none; }
+    .contact-item-label { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); margin-bottom: 4px; }
+    .contact-item-val { font-size: 15px; opacity: 0.8; line-height: 1.5; }
+
+    .map-box {
+      background: linear-gradient(135deg, #F2F0EB 0%, #E8E4DE 50%, #DCCFC2 100%);
+      border: 1px solid var(--border);
+      border-radius: 32px; aspect-ratio: 4/3;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+      position: relative; overflow: hidden;
+      transition: box-shadow 0.4s ease;
+    }
+    .map-box:hover { box-shadow: 0 20px 48px rgba(45,58,49,0.12); }
+    .map-box::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(194,123,102,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    /* Grid lines like a map */
+    .map-box::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(140,154,132,0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140,154,132,0.12) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    /* Pin animation */
+    .map-pin-anim { position: relative; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; z-index: 1; }
+    .map-ripple {
+      position: absolute; border-radius: 50%;
+      background: rgba(194,123,102,0.2);
+      animation: mapRipple 2.4s ease-out infinite;
+    }
+    .map-ripple.r1 { width: 60px; height: 60px; animation-delay: 0s; }
+    .map-ripple.r2 { width: 60px; height: 60px; animation-delay: 0.8s; }
+    .map-ripple.r3 { width: 60px; height: 60px; animation-delay: 1.6s; }
+    @keyframes mapRipple {
+      0%   { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+    .map-pin-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--terracotta);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(194,123,102,0.4);
+      animation: pinBounce 2s ease-in-out infinite;
+      z-index: 2; position: relative;
+    }
+    @keyframes pinBounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .map-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--fg); z-index: 1; }
+    .map-sub { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); z-index: 1; }
+    .map-tags { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; z-index: 1; }
+    .map-tags span {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 100px; padding: 4px 14px;
+      font-size: 12px; font-weight: 500; color: var(--fg); opacity: 0.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 0; background: var(--white);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 32px;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo img { height: 44px; object-fit: contain; }
+    .footer-copy { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg); opacity: 0.45; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: all 0.3s ease;
+    }
+    .footer-social a:hover { border-color: var(--terracotta); background: var(--clay-light); }
+    .footer-social svg { width: 16px; height: 16px; stroke: var(--fg); stroke-width: 1.5; fill: none; opacity: 0.6; transition: all 0.3s ease; }
+    .footer-social a:hover svg { stroke: var(--terracotta); opacity: 1; }
+
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-img-col { max-width: 360px; margin: 0 auto; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap { max-width: 320px; margin: 0 auto; }
+      .services-grid, .team-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .team-card:nth-child(2) { transform: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .nav-links, .btn-nav { display: none !important; }
+      .nav-toggle { display: flex !important; }
+    }
+    @media (max-width: 600px) {
+      .hero-title { font-size: 36px; }
+      .hero-floating-card { display: none; }
+      .hero-floating-card2 { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Grain overlay -->
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="#servicos" onclick="closeMobile()">Serviços</a>
+  <a href="#equipe" onclick="closeMobile()">Equipe</a>
+  <a href="#depoimentos" onclick="closeMobile()">Depoimentos</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+  <a href="https://wa.me/5582996596721" class="btn-primary" style="margin-top:16px;" onclick="closeMobile()">Agendar</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="uploads/ChatGPT_Image_29_de_abr._de_2026__09_32_31-removebg-preview (1).png" alt="Clínica Eleve"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="https://wa.me/5582996596721" target="_blank" class="btn-nav">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .14h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+      Agendar Consulta
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag reveal">
+        <div class="hero-tag-dot"></div>
+        <span>Penedo, Alagoas · Desde 2019</span>
+      </div>
+      <h1 class="hero-title reveal delay-1">
+        Transforme-se.<br/>
+        <em>Eleve</em> seu<br/>
+        bem-estar.
+      </h1>
+      <p class="hero-subtitle reveal delay-2">
+        Estética avançada, pilates e fisioterapia em um espaço dedicado ao seu equilíbrio, saúde e autoestima.
+      </p>
+      <div class="hero-actions reveal delay-3">
+        <a href="https://wa.me/5582996596721" target="_blank" class="btn-primary">Agendar pelo WhatsApp</a>
+        <a href="#servicos" class="btn-secondary">Nossos Serviços</a>
+      </div>
+    </div>
+    <div class="hero-img-col reveal delay-2">
+      <div class="hero-arch-wrap">
+        <div style="height:100%; position:relative; border-radius:200px 200px 32px 32px; overflow:hidden;">
+          <img src="uploads/ChatGPT Image 29 de abr. de 2026, 10_31_31-e50466d7.png"
+               alt="Clínica Eleve"
+               class="arch-img"
+               style="border-radius:0; width:100%; height:100%; object-fit:cover; object-position:center top;"/>
+        </div>
+        <div class="hero-floating-card">
+          <div class="num">500+</div>
+          <div class="txt">Pacientes<br/>Satisfeitos</div>
+        </div>
+        <div class="hero-floating-card2">
+          <div class="label-sm">Atendimento</div>
+          <div class="val">Personalizado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="500">0</span>
+      <span class="stat-label">Pacientes Atendidos</span>
+    </div>
+    <div class="stat-item reveal delay-1">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Especialidades</span>
+    </div>
+    <div class="stat-item reveal delay-2">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Anos de Experiência</span>
+    </div>
+    <div class="stat-item reveal delay-3">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Cuidado Personalizado</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-left">
+      <div style="height:100%; border-radius:200px 200px 32px 32px; background:linear-gradient(160deg,#F2F0EB 0%,#E8E4DE 50%,#DCCFC2 100%); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 30%, rgba(140,154,132,0.2) 0%, transparent 70%);"></div>
+        <img src="uploads/ChatGPT_Image_29_de_abr._de_2026__09_32_31-removebg-preview (1).png"
+             alt="Clínica Eleve"
+             style="width:78%; object-fit:contain; position:relative; z-index:1;
+                    filter: drop-shadow(0 12px 40px rgba(45,58,49,0.15));
+                    animation: logoPulse 4s ease-in-out infinite;"/>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="overline reveal-right">Sobre a Clínica</p>
+      <h2 class="reveal-right delay-1">Um espaço para<br/><em>curar, mover</em><br/>e transformar</h2>
+      <p class="about-lead reveal-right delay-2">
+        A Clínica Eleve nasceu do desejo de oferecer ao povo de Penedo e região um espaço integrado de saúde, estética e movimento.
+      </p>
+      <p class="about-body reveal-right delay-2">
+        Localizada na histórica Praça Largo de Fátima, reunimos profissionais especializados que trabalham de forma integrada para promover qualidade de vida, equilíbrio e bem-estar — com atenção individualizada e rigor técnico.
+      </p>
+      <div class="values-list">
+        <div class="value-item reveal-right delay-2">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="value-text">
+            <h4>Excelência Técnica</h4>
+            <p>Protocolos modernos aplicados por profissionais qualificados e atualizados.</p>
+          </div>
+        </div>
+        <div class="value-item reveal-right delay-3">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="value-text">
+            <h4>Cuidado Humanizado</h4>
+            <p>Cada paciente recebe um plano de tratamento personalizado e acolhedor.</p>
+          </div>
+        </div>
+        <div class="value-item reveal-right delay-4">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="value-text">
+            <h4>Resultados Duradouros</h4>
+            <p>Tratamentos com foco em resultados reais e sustentáveis no longo prazo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <p class="overline reveal">O Que Oferecemos</p>
+      <h2 class="reveal delay-1">Três pilares para<br/>o seu <em style="font-style:italic;color:var(--terracotta);">bem-estar</em></h2>
+      <p class="reveal delay-2">Especialidades integradas para cuidar do seu corpo, sua postura e sua autoestima.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card card-flourish reveal-scale">
+        <span class="svc-num">01</span>
+        <h3>Estética Avançada</h3>
+        <p>Tratamentos modernos com tecnologia de ponta para rejuvenescimento, harmonização e cuidados faciais e corporais.</p>
+        <ul class="svc-list">
+          <li>Rejuvenescimento Facial</li>
+          <li>Tratamentos Corporais</li>
+          <li>Harmonização Estética</li>
+          <li>Protocolos Anti-aging</li>
+        </ul>
+      </div>
+      <div class="service-card featured reveal-scale delay-2">
+        <span class="svc-num">02</span>
+        <h3>Pilates</h3>
+        <p>Método Pilates conduzido por profissional certificado, em equipamentos modernos, para reabilitação e qualidade de vida.</p>
+        <ul class="svc-list">
+          <li>Pilates Solo</li>
+          <li>Pilates no Aparelho</li>
+          <li>Pilates para Gestantes</li>
+          <li>Pilates Terapêutico</li>
+        </ul>
+      </div>
+      <div class="service-card reveal-scale delay-3">
+        <span class="svc-num">03</span>
+        <h3>Fisioterapia</h3>
+        <p>Avaliação e tratamento fisioterapêutico completo para recuperação de lesões, alívio de dores e reabilitação funcional.</p>
+        <ul class="svc-list">
+          <li>Fisioterapia Ortopédica</li>
+          <li>Reabilitação Pós-cirúrgica</li>
+          <li>Fisioterapia Neurológica</li>
+          <li>RPG / Reeducação Postural</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="manifesto-inner">
+    <div class="leaf-divider reveal">
+      <div class="leaf-divider-line"></div>
+      <svg class="leaf-divider-icon" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="1.5">
+        <path d="M12 22C6 17 2 12 2 8c0-3.3 4-6 10-6s10 2.7 10 6c0 4-4 9-10 14z"/>
+      </svg>
+      <div class="leaf-divider-line"></div>
+    </div>
+    <p class="overline reveal" style="margin-bottom:8px;">Nossa Filosofia</p>
+    <blockquote class="reveal delay-1">
+      "O verdadeiro bem-estar é o equilíbrio entre um corpo <em>funcional</em>, uma postura saudável e uma autoestima elevada."
+    </blockquote>
+    <p class="reveal delay-2">
+      Na Clínica Eleve, cada tratamento é uma jornada cuidadosamente desenhada para você — conectando estética, movimento e reabilitação de forma integrada e humanizada.
+    </p>
+    <div style="margin-top:40px;" class="reveal delay-3">
+      <a href="#agendar" class="btn-primary">Comece Sua Jornada</a>
+    </div>
+    <div class="leaf-divider" style="margin-top:48px;">
+      <div class="leaf-divider-line"></div>
+      <svg class="leaf-divider-icon" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="1.5">
+        <path d="M12 22C6 17 2 12 2 8c0-3.3 4-6 10-6s10 2.7 10 6c0 4-4 9-10 14z"/>
+      </svg>
+      <div class="leaf-divider-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="equipe">
+  <div class="container">
+    <div class="section-head">
+      <p class="overline reveal">Nossa Equipe</p>
+      <h2 class="reveal delay-1">Profissionais <em style="font-style:italic;">dedicados</em><br/>à sua saúde</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-arch">
+          <div class="arch-placeholder" style="height:100%;">
+            <svg width="80" height="100" viewBox="0 0 80 100" fill="none" stroke="#8C9A84" stroke-width="1.2">
+              <circle cx="40" cy="20" r="12"/>
+              <path d="M40 32 Q40 56 40 70"/>
+              <path d="M40 44 Q25 38 18 46"/>
+              <path d="M40 44 Q55 38 62 46"/>
+              <path d="M40 70 Q32 84 28 96"/>
+              <path d="M40 70 Q48 84 52 96"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="team-name">Especialista em Estética</h3>
+        <span class="team-role">Estética Avançada</span>
+        <p class="team-bio">Especialista em tratamentos faciais e corporais com foco em resultados seguros e naturais.</p>
+      </div>
+      <div class="team-card reveal delay-2">
+        <div class="team-arch">
+          <div class="arch-placeholder" style="height:100%;">
+            <svg width="80" height="100" viewBox="0 0 80 100" fill="none" stroke="#8C9A84" stroke-width="1.2">
+              <circle cx="40" cy="20" r="12"/>
+              <path d="M40 32 Q40 56 40 70"/>
+              <path d="M40 44 Q25 38 18 46"/>
+              <path d="M40 44 Q55 38 62 46"/>
+              <path d="M40 70 Q32 84 28 96"/>
+              <path d="M40 70 Q48 84 52 96"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="team-name">Instrutor de Pilates</h3>
+        <span class="team-role">Pilates Clínico</span>
+        <p class="team-bio">Certificado e experiente em pilates terapêutico para todas as idades e condições físicas.</p>
+      </div>
+      <div class="team-card reveal delay-3">
+        <div class="team-arch">
+          <div class="arch-placeholder" style="height:100%;">
+            <svg width="80" height="100" viewBox="0 0 80 100" fill="none" stroke="#8C9A84" stroke-width="1.2">
+              <circle cx="40" cy="20" r="12"/>
+              <path d="M40 32 Q40 56 40 70"/>
+              <path d="M40 44 Q25 38 18 46"/>
+              <path d="M40 44 Q55 38 62 46"/>
+              <path d="M40 70 Q32 84 28 96"/>
+              <path d="M40 70 Q48 84 52 96"/>
+            </svg>
+          </div>
+        </div>
+        <h3 class="team-name">Fisioterapeuta</h3>
+        <span class="team-role">Fisioterapia</span>
+        <p class="team-bio">Especialista em reabilitação ortopédica e recuperação funcional, com abordagem humanizada.</p>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:32px;font-size:13px;opacity:0.45;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;" class="reveal">
+      Adicione os nomes reais da equipe para personalizar
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="section-head">
+      <p class="overline reveal">Depoimentos</p>
+      <h2 class="reveal delay-1">O que dizem nossos<br/><em style="font-style:italic;color:var(--terracotta);">pacientes</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal-left">
+        <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-text">"As sessões de pilates transformaram minha postura e aliviaram completamente as dores nas costas. Equipe incrível, ambiente acolhedor."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Maria Fernanda</div>
+            <div class="author-detail">Pilates · Penedo, AL</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal-scale delay-2">
+        <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-text">"O tratamento estético foi além das minhas expectativas. Me sinto muito mais confiante e renovada. Profissionalismo em cada detalhe."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Ana Cláudia</div>
+            <div class="author-detail">Estética · Penedo, AL</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal-right delay-3">
+        <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-text">"Após a cirurgia, a fisioterapia aqui foi essencial. Voltei a realizar todas as minhas atividades com muito mais qualidade de vida."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Roberto Silva</div>
+            <div class="author-detail">Fisioterapia · Penedo, AL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="agendar">
+  <div class="cta-inner">
+    <p class="overline reveal">Dê o Primeiro Passo</p>
+    <h2 class="reveal delay-1">Pronto para se <em>Elevar</em>?</h2>
+    <p class="reveal delay-2">Agende sua avaliação inicial e descubra como podemos transformar sua saúde e bem-estar.</p>
+    <div class="cta-actions reveal delay-3">
+      <a href="https://wa.me/5582996596721" target="_blank" class="btn-white">
+        Agendar pelo WhatsApp
+      </a>
+      <a href="#contato" class="btn-outline-white">Ver Endereço</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contato">
+  <div class="contact-grid">
+    <div class="contact-text">
+      <p class="overline reveal">Localização & Contato</p>
+      <h2 class="reveal delay-1">Encontre-nos em<br/>Penedo, Alagoas</h2>
+      <div class="contact-item reveal delay-2">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Endereço</div>
+          <div class="contact-item-val">Praça Largo de Fátima, nº 332<br/>Em frente ao Colégio Diocesano<br/>Penedo, Alagoas</div>
+        </div>
+      </div>
+      <div class="contact-item reveal delay-2">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .14h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">WhatsApp</div>
+          <div class="contact-item-val">(82) 9 9659-6721</div>
+        </div>
+      </div>
+      <div class="contact-item reveal delay-3">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Horário de Atendimento</div>
+          <div class="contact-item-val">Seg – Sex: 8h às 18h<br/>Sábado: 8h às 12h</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal delay-2">
+      <div class="map-box" id="mapBox">
+        <div class="map-pin-anim">
+          <div class="map-ripple r1"></div>
+          <div class="map-ripple r2"></div>
+          <div class="map-ripple r3"></div>
+          <div class="map-pin-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+        </div>
+        <p class="map-title">Praça Largo de Fátima, 332</p>
+        <p class="map-sub">Penedo · Alagoas</p>
+        <div class="map-tags">
+          <span>🕐 Seg–Sex 8h–18h</span>
+          <span>🕐 Sáb 8h–12h</span>
+        </div>
+        <a href="https://maps.google.com/?q=Praça+Largo+de+Fátima+332+Penedo+Alagoas" target="_blank" class="btn-primary" style="height:46px;font-size:11px;padding:0 28px;margin-top:20px;">Abrir no Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">
+      <img src="uploads/ChatGPT_Image_29_de_abr._de_2026__09_32_31-removebg-preview (1).png" alt="Clínica Eleve"/>
+    </a>
+    <span class="footer-copy">© 2026 Clínica Eleve · Todos os direitos reservados</span>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/clinicaelevee/" target="_blank" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll effect ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ── Mobile menu ──
+  const toggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  toggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    const spans = toggle.querySelectorAll('span');
+    if (menuOpen) {
+      spans[0].style.transform = 'rotate(45deg) translate(4px, 4px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(4px, -4px)';
+    } else {
+      spans[0].style.transform = '';
+      spans[1].style.opacity = '';
+      spans[2].style.transform = '';
+    }
+  });
+  function closeMobile() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    const spans = toggle.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+
+  // ── Scroll reveal (all types) ──
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Hero title character animation ──
+  function animateHeroTitle() {
+    const title = document.querySelector('.hero-title');
+    if (!title) return;
+    const html = title.innerHTML;
+    // split text nodes into chars, preserve tags
+    const spans = title.querySelectorAll('em');
+    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let n;
+    while (n = walker.nextNode()) textNodes.push(n);
+    textNodes.forEach(node => {
+      const chars = node.textContent.split('');
+      const frag = document.createDocumentFragment();
+      chars.forEach((ch, i) => {
+        if (ch === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
+        const s = document.createElement('span');
+        s.className = 'char';
+        s.textContent = ch;
+        s.style.animationDelay = (0.4 + i * 0.04) + 's';
+        frag.appendChild(s);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+    // animate em tags too
+    spans.forEach((em, ei) => {
+      const chars = em.textContent.split('');
+      em.textContent = '';
+      chars.forEach((ch, i) => {
+        if (ch === ' ') { em.appendChild(document.createTextNode(' ')); return; }
+        const s = document.createElement('span');
+        s.className = 'char';
+        s.textContent = ch;
+        s.style.animationDelay = (0.7 + i * 0.05) + 's';
+        em.appendChild(s);
+      });
+    });
+  }
+  animateHeroTitle();
+
+  // ── Parallax on hero image ──
+  const heroImg = document.querySelector('.hero-arch-wrap img');
+  if (heroImg) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      heroImg.style.transform = `scale(1.06) translateY(${y * 0.12}px)`;
+    }, { passive: true });
+  }
+
+  // ── Magnetic buttons ──
+  document.querySelectorAll('.btn-primary, .btn-white, .btn-nav').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.28}px) scale(1.03)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  // ── Hover tilt on service cards ──
+  document.querySelectorAll('.service-card, .testimonial-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-8px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.transition = 'transform 0.6s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease';
+    });
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.12s ease-out, box-shadow 0.4s ease';
+    });
+  });
+
+  // ── Counter animation for stats ──
+  function animateCounter(el, target, duration) {
+    let start = 0;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + '+';
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const counterEls = document.querySelectorAll('[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target, parseInt(e.target.dataset.target), 1800);
+        counterObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(el => counterObserver.observe(el));
+
+  // ── Tweaks panel ──
+  window.addEventListener('message', (e) => {
+    if (e.data?.type === '__activate_edit_mode') showTweaks(true);
+    if (e.data?.type === '__deactivate_edit_mode') showTweaks(false);
+  });
+  window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accentColor": "#C27B66",
+    "sageColor": "#8C9A84",
+    "whatsapp": "5582996596721"
+  }/*EDITMODE-END*/;
+
+  function showTweaks(show) {
+    let p = document.getElementById('tweaks-panel');
+    if (!p) {
+      p = document.createElement('div');
+      p.id = 'tweaks-panel';
+      p.innerHTML = `<div style="position:fixed;bottom:24px;right:24px;z-index:9999;background:white;border:1px solid #E6E2DA;border-radius:24px;padding:24px;width:260px;box-shadow:0 20px 40px rgba(45,58,49,0.12);font-family:'Source Sans 3',sans-serif;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <span style="font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#2D3A31;">Tweaks</span>
+          <button onclick="document.getElementById('tweaks-panel').style.display='none';window.parent.postMessage({type:'__edit_mode_dismissed'},'*');" style="background:none;border:none;color:#8C9A84;cursor:pointer;font-size:20px;line-height:1;">×</button>
+        </div>
+        <label style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8C9A84;display:block;margin-bottom:6px;">Terracotta</label>
+        <input type="color" value="#C27B66" id="tw-tc" style="width:100%;height:36px;border:1px solid #E6E2DA;border-radius:12px;cursor:pointer;margin-bottom:16px;padding:2px 4px;"/>
+        <label style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8C9A84;display:block;margin-bottom:6px;">Sage Green</label>
+        <input type="color" value="#8C9A84" id="tw-sg" style="width:100%;height:36px;border:1px solid #E6E2DA;border-radius:12px;cursor:pointer;margin-bottom:16px;padding:2px 4px;"/>
+        <label style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8C9A84;display:block;margin-bottom:6px;">WhatsApp</label>
+        <input type="text" value="${TWEAK_DEFAULTS.whatsapp}" id="tw-wa" style="width:100%;height:36px;border:1px solid #E6E2DA;border-radius:12px;padding:0 12px;font-size:14px;font-family:'Source Sans 3',sans-serif;color:#2D3A31;margin-bottom:4px;"/>
+      </div>`;
+      document.body.appendChild(p);
+      document.getElementById('tw-tc').addEventListener('input', (e) => {
+        document.documentElement.style.setProperty('--terracotta', e.target.value);
+        window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { accentColor: e.target.value } }, '*');
+      });
+      document.getElementById('tw-sg').addEventListener('input', (e) => {
+        document.documentElement.style.setProperty('--sage', e.target.value);
+        window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { sageColor: e.target.value } }, '*');
+      });
+      document.getElementById('tw-wa').addEventListener('change', (e) => {
+        document.querySelectorAll('a[href*="wa.me"]').forEach(a => a.href = `https://wa.me/${e.target.value}`);
+        window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { whatsapp: e.target.value } }, '*');
+      });
+    }
+    p.style.display = show ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>
